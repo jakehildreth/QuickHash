@@ -2,7 +2,7 @@
 
 Hashing one file is easy. Hashing a whole directory with several algorithms is where my patience packs a little suitcase and leaves.
 
-QuickHash takes files or directories from the PowerShell pipeline, hashes them, and copies the results to your clipboard as CSV or JSON. Need objects instead of clipboard-only output? Use `-PassThru`. Objects are good. More objects are better.
+QuickHash takes files or directories from the PowerShell pipeline, hashes them, and copies the results to your clipboard as JSON or CSV. Need objects instead of clipboard-only output? Use `-PassThru`. Objects are good. More objects are better.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ Set-Location QuickHash
 
 ## Quick start
 
-Hash one file with SHA256 and copy CSV to your clipboard:
+Hash one file with SHA256 and copy results to your clipboard as JSON:
 
 ```powershell
 ./Get-QuickHash.ps1 ./README.md 
@@ -64,7 +64,7 @@ You can also pass a path directly:
 
 - `-Path`: A file or directory. Also accepts pipeline input.
 - `-Algorithm`: `MD5`, `SHA1`, `SHA256`, `SHA384`, or `SHA512`. Defaults to `SHA256`.
-- `-Format`: `CSV` or `JSON`. Defaults to `CSV`.
+- `-Format`: `CSV` or `JSON`. Defaults to `JSON`.
 - `-PassThru`: Returns hash objects after copying the results.
 
 MD5 and SHA1 are available for compatibility. Don't use them for security decisions.
