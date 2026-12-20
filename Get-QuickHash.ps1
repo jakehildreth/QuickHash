@@ -6,7 +6,7 @@ param(
     [ValidateSet('MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512')]
     [string[]]$Algorithm = 'SHA256',
     [ValidateSet('CSV', 'JSON')]
-    $Format = 'CSV',
+    $Format = 'JSON',
     [switch]$PassThru
 )
 
