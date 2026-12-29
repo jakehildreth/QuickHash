@@ -224,14 +224,9 @@ $btnHash.AddClick({
     if ($algorithms.Count -eq 0) { $algorithms = @('SHA256') }
 
     # Collect all paths from the ListBox.
-    # Items may be strings or objects with a Path property (e.g., from StorageProvider).
     $paths = @()
     foreach ($item in $listBox.Items) {
-        if ($item.PSObject.Properties['Path']) {
-            $paths += $item.Path
-        } else {
-            $paths += [string]$item
-        }
+        $paths += $item
     }
 
     # Run Get-QuickHash for each path and collect results.
