@@ -1,13 +1,13 @@
 ﻿<#
 .SYNOPSIS
-    QuickHash GUI Tutorial - Step 09: Add PassThru CheckBox
+    QuickHash GUI Tutorial - Step 09: Add Status Bar
 .DESCRIPTION
     PROTOTYPE - throwaway tutorial code.
-    Adds a PassThru CheckBox. When checked, hash result objects are
-    also written to the console (pipeline output).
+    Adds a TextBlock at the bottom of the window as a status bar.
+    Shows "Ready" on startup, "Hashing..." during hashing, "Done" when finished.
     Everything from step 08 is repeated verbatim; new code is appended.
 .NOTES
-    Run: pwsh ./09-add-passthru.ps1
+    Run: pwsh ./09-add-status-bar.ps1
 #>
 
 # ---------------------------------------------------------------------------
@@ -214,14 +214,10 @@ $quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'
 # Store the last hash results so copy buttons can access them.
 $script:lastResults = @()
 
-# Thread-safe collection for PassThru results. Event handlers run in a
-# background runspace, so $script: scope is not shared with the main script.
-# A synchronized ArrayList lets the event handler write and the main script read.
-$passThruResults = [System.Collections.ArrayList]::Synchronized([System.Collections.ArrayList]::new())
-$passThruEnabled = [System.Collections.Concurrent.ConcurrentDictionary[string,bool]]::new()
-$passThruEnabled['Enabled'] = $false
-
 $btnHash.AddClick({
+    # Update status bar to show hashing is in progress (step 10).
+    $statusBar.Text = 'Hashing...'
+
     # Collect the selected algorithms from the checkboxes.
     $algorithms = @()
     if ($chkMD5.IsChecked)    { $algorithms += 'MD5' }
@@ -252,14 +248,8 @@ $btnHash.AddClick({
     # Format results as readable text and display in the TextBox.
     $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
 
-    # If PassThru is checked, store results for output after window closes (step 09).
-    # Event handlers run in a background runspace, so we use thread-safe
-    # collections to share data with the main script.
-    if ($chkPassThru.IsChecked) {
-        $passThruEnabled['Enabled'] = $true
-        $passThruResults.Clear()
-        $passThruResults.AddRange($allResults)
-    }
+    # Update status bar to show hashing is done (step 09).
+    $statusBar.Text = 'Done'
 })
 
 # ---------------------------------------------------------------------------
@@ -295,14 +285,16 @@ $copyRow.Children.Add($btnCopyCsv)
 $panel.Children.Add($copyRow)
 
 # ---------------------------------------------------------------------------
-# PASSTHRU CHECKBOX - new in step 09
+# STATUS BAR - new in step 09
 # ---------------------------------------------------------------------------
 
-# When checked, hash result objects are also written to the console.
-# This mirrors the -PassThru switch on Get-QuickHash.
-$chkPassThru = [CheckBox]::new()
-$chkPassThru.Content = 'PassThru (output objects to console)'
-$panel.Children.Add($chkPassThru)
+# A TextBlock at the bottom acts as a simple status bar.
+# There is no dedicated StatusBar control in GliderUI, so we use a TextBlock.
+$statusBar = [TextBlock]::new()
+$statusBar.Text = 'Ready'
+$statusBar.FontSize = 12
+$statusBar.Foreground = [GliderUI.Avalonia.Media.Brushes]::Gray
+$panel.Children.Add($statusBar)
 
 # ---------------------------------------------------------------------------
 # SHOW AND WAIT - identical in every script
@@ -311,9 +303,3 @@ $panel.Children.Add($chkPassThru)
 # Show the window and block until the user closes it.
 $win.Show()
 $win.WaitForClosed()
-
-# If PassThru was checked, emit the collected objects to the pipeline.
-# This runs in the main runspace, so the objects reach the calling pipeline.
-if ($passThruEnabled['Enabled'] -and $passThruResults.Count -gt 0) {
-    $passThruResults
-}

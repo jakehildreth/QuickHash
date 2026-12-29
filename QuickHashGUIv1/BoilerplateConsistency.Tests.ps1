@@ -19,7 +19,7 @@ BeforeAll {
     $referenceBoilerplate = Get-Boilerplate -Path $referenceScript
 }
 
-Describe 'Boilerplate consistency across tutorial scripts 02-10' {
+Describe 'Boilerplate consistency across tutorial scripts 02-09' {
     It '<Name> boilerplate matches 02-add-heading.ps1' -ForEach $scriptFiles {
         $boilerplate = Get-Boilerplate -Path $FullName
         $boilerplate | Should -BeExactly $referenceBoilerplate
