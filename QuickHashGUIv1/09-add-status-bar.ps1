@@ -262,6 +262,8 @@ $btnHash.AddClick({
         }
         $resultsCollection.Add($dataSource)
     }
+    # Refresh ItemsSource to ensure the UI updates.
+    $dataGrid.ItemsSource = $resultsCollection
 
     # Update status bar to show hashing is done (step 09).
     $statusBar.Text = 'Done'

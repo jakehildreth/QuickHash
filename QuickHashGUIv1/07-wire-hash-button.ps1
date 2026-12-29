@@ -252,6 +252,8 @@ $btnHash.AddClick({
         }
         $resultsCollection.Add($dataSource)
     }
+    # Refresh ItemsSource to ensure the UI updates.
+    $dataGrid.ItemsSource = $resultsCollection
 })
 
 # ---------------------------------------------------------------------------
