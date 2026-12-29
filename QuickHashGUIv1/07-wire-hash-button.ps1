@@ -233,11 +233,11 @@ $btnHash.AddClick({
     # -PassThru returns objects instead of just setting the clipboard.
     $allResults = @()
     foreach ($p in $paths) {
-        $allResults += & $quickHashScript -Path $p -Algorithm $algorithms -PassThru
+        $allResults += & $quickHashScript -Path $p -Algorithm $algorithms -PassThru 
     }
 
     # Format results as readable text and display in the TextBox.
-    $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
+    $txtResults.Text = ($allResults | Format-Table DisplayPath, Hash, Algorithm -AutoSize | Out-String)
 })
 
 # ---------------------------------------------------------------------------

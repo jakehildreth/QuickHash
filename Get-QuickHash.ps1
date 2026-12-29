@@ -16,7 +16,9 @@ begin {
 
 process {
     $filesToHash = $Path
+    $basePath = $null
     if (Test-Path $Path -PathType Container) {
+        $basePath = (Resolve-Path @($Path)[0]).Path
         $filesToHash = Get-ChildItem -Path $Path -File -Recurse | Select-Object -ExpandProperty FullName
         if ($null -eq $filesToHash) {
             return
@@ -24,7 +26,22 @@ process {
     }
 
     Write-Output $Algorithm -PipelineVariable algo | ForEach-Object {
-        $hashes += Get-FileHash -Path $filesToHash -Algorithm $algo | Select-Object Path, Hash, Algorithm
+        $hashes += Get-FileHash -Path $filesToHash -Algorithm $algo | ForEach-Object {
+            $displayPath = if ($basePath) {
+                # Relative path from the folder root
+                $relative = $_.Path.Replace($basePath, '')
+                $relative.TrimStart([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
+            } else {
+                # Just the filename for directly-passed files
+                [IO.Path]::GetFileName($_.Path)
+            }
+            [PSCustomObject]@{
+                Path = $_.Path
+                DisplayPath = $displayPath
+                Hash = $_.Hash
+                Algorithm = $_.Algorithm
+            }
+        }
     }
 }
 

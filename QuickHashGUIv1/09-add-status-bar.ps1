@@ -247,7 +247,7 @@ $btnHash.AddClick({
     $script:lastResults = $allResults
 
     # Format results as readable text and display in the TextBox.
-    $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
+    $txtResults.Text = ($allResults | Format-Table DisplayPath, Hash, Algorithm -AutoSize | Out-String)
 
     # Update status bar to show hashing is done (step 09).
     $statusBar.Text = 'Done'
