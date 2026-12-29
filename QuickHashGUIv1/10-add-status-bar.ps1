@@ -248,9 +248,11 @@ $btnHash.AddClick({
     # Format results as readable text and display in the TextBox.
     $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
 
-    # If PassThru is checked, also write objects to the console (step 09).
+    # If PassThru is checked, store results for output after window closes (step 09).
+    # Event handlers run in a background runspace, so Write-Output here would
+    # not reach the calling pipeline. Results are emitted after WaitForClosed.
     if ($chkPassThru.IsChecked) {
-        $allResults | ForEach-Object { Write-Output $_ }
+        $script:passThruResults = $allResults
     }
 
     # Update status bar to show hashing is done (step 10).
@@ -318,3 +320,9 @@ $panel.Children.Add($statusBar)
 # Show the window and block until the user closes it.
 $win.Show()
 $win.WaitForClosed()
+
+# If PassThru was checked, emit the collected objects to the pipeline.
+# This runs in the main runspace, so the objects reach the calling pipeline.
+if ($script:passThruResults) {
+    $script:passThruResults
+}
