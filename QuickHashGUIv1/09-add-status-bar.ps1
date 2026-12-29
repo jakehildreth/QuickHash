@@ -112,8 +112,9 @@ $btnSelectFiles.AddClick({
     $files = $win.StorageProvider.OpenFilePickerAsync($options).WaitForCompleted()
 
     # Each item has a .Path.AbsolutePath property with the full file path.
+    # AbsolutePath is URL-encoded; decode it for the file system.
     foreach ($f in $files) {
-        $listBox.Items.Add($f.Path.AbsolutePath)
+        $listBox.Items.Add([System.Uri]::UnescapeDataString($f.Path.AbsolutePath))
     }
 
     # Enable the Hash button now that items exist (step 06).
@@ -129,7 +130,7 @@ $btnSelectFolder.AddClick({
 
     # Add the folder path to the ListBox.
     if ($folder) {
-        $listBox.Items.Add($folder.Path.AbsolutePath)
+        $listBox.Items.Add([System.Uri]::UnescapeDataString($folder.Path.AbsolutePath))
     }
 
     # Enable the Hash button now that items exist (step 06).
