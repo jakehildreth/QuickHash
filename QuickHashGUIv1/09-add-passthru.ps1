@@ -214,6 +214,13 @@ $quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'
 # Store the last hash results so copy buttons can access them.
 $script:lastResults = @()
 
+# Thread-safe collection for PassThru results. Event handlers run in a
+# background runspace, so $script: scope is not shared with the main script.
+# A synchronized ArrayList lets the event handler write and the main script read.
+$passThruResults = [System.Collections.ArrayList]::Synchronized([System.Collections.ArrayList]::new())
+$passThruEnabled = [System.Collections.Concurrent.ConcurrentDictionary[string,bool]]::new()
+$passThruEnabled['Enabled'] = $false
+
 $btnHash.AddClick({
     # Collect the selected algorithms from the checkboxes.
     $algorithms = @()
@@ -246,10 +253,12 @@ $btnHash.AddClick({
     $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
 
     # If PassThru is checked, store results for output after window closes (step 09).
-    # Event handlers run in a background runspace, so Write-Output here would
-    # not reach the calling pipeline. Results are emitted after WaitForClosed.
+    # Event handlers run in a background runspace, so we use thread-safe
+    # collections to share data with the main script.
     if ($chkPassThru.IsChecked) {
-        $script:passThruResults = $allResults
+        $passThruEnabled['Enabled'] = $true
+        $passThruResults.Clear()
+        $passThruResults.AddRange($allResults)
     }
 })
 
@@ -305,6 +314,6 @@ $win.WaitForClosed()
 
 # If PassThru was checked, emit the collected objects to the pipeline.
 # This runs in the main runspace, so the objects reach the calling pipeline.
-if ($script:passThruResults) {
-    $script:passThruResults
+if ($passThruEnabled['Enabled'] -and $passThruResults.Count -gt 0) {
+    $passThruResults
 }
