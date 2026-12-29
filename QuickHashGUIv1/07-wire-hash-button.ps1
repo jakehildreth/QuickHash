@@ -15,10 +15,8 @@
 # ---------------------------------------------------------------------------
 
 # Import GliderUI namespaces so we can use [Window], [Button], etc.
-using namespace GliderUI
 using namespace GliderUI.Avalonia.Controls
 using namespace GliderUI.Avalonia.Platform.Storage
-using namespace GliderUI.Avalonia.Data
 
 # Auto-install GliderUI if it is not already available.
 if (-not (Get-Module -ListAvailable -Name GliderUI)) {
@@ -193,21 +191,17 @@ $btnHash.Classes.Add('accent')        # accent style for primary action
 $panel.Children.Add($btnHash)
 
 # ---------------------------------------------------------------------------
-# RESULTS DATAGRID - new in step 07
+# RESULTS TEXTBOX - new in step 07
 # ---------------------------------------------------------------------------
 
-# A DataGrid displays hash results in columns (Path, Hash, Algorithm).
-# DataGrid requires an ObservableCollection[DataSource] for data binding.
-$resultsCollection = [GliderUI.System.Collections.ObjectModel.ObservableCollection[GliderUI.DataSource]]::new()
-
-$dataGrid = [DataGrid]::new()
-$dataGrid.AutoGenerateColumns = $true
-$dataGrid.CanUserSortColumns = $true
-$dataGrid.CanUserResizeColumns = $true
-$dataGrid.MaxHeight = 200
-$dataGrid.ItemsSource = $resultsCollection
-
-$panel.Children.Add($dataGrid)
+# A read-only multi-line TextBox displays hash results.
+$txtResults = [TextBox]::new()
+$txtResults.IsReadOnly = $true
+$txtResults.AcceptsReturn = $true     # multi-line
+$txtResults.TextWrapping = 'Wrap'
+$txtResults.MaxHeight = 200
+$txtResults.Watermark = 'Hash results will appear here...'
+$panel.Children.Add($txtResults)
 
 # ---------------------------------------------------------------------------
 # WIRE HASH BUTTON - new in step 07
@@ -242,18 +236,8 @@ $btnHash.AddClick({
         $allResults += & $quickHashScript -Path $p -Algorithm $algorithms -PassThru
     }
 
-    # Populate the DataGrid with results.
-    $resultsCollection.Clear()
-    foreach ($result in $allResults) {
-        $dataSource = [GliderUI.DataSource]@{
-            Path = $result.Path
-            Hash = $result.Hash
-            Algorithm = $result.Algorithm
-        }
-        $resultsCollection.Add($dataSource)
-    }
-    # Refresh ItemsSource to ensure the UI updates.
-    $dataGrid.ItemsSource = $resultsCollection
+    # Format results as readable text and display in the TextBox.
+    $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
 })
 
 # ---------------------------------------------------------------------------
