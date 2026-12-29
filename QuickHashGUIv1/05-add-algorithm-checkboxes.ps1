@@ -113,7 +113,7 @@ $btnSelectFiles.AddClick({
 
     # Each item has a .Path.AbsolutePath property with the full file path.
     foreach ($f in $files) {
-        $listBox.Items.Add($f.Path.AbsolutePath)
+        $listBox.Items.Add([System.Uri]::UnescapeDataString($f.Path.AbsolutePath))
     }
 })
 
@@ -126,7 +126,7 @@ $btnSelectFolder.AddClick({
 
     # Add the folder path to the ListBox.
     if ($folder) {
-        $listBox.Items.Add($folder.Path.AbsolutePath)
+        $listBox.Items.Add([System.Uri]::UnescapeDataString($folder.Path.AbsolutePath))
     }
 })
 

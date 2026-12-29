@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
     [Parameter(ValueFromPipeline, Mandatory)]
-    [ValidateScript({ Test-Path $_ })]
-    $Path,
+    [ValidateScript({ ($_ | ForEach-Object { Test-Path $_ }) -notcontains $false })]
+    [string[]]$Path,
     [ValidateSet('MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512')]
     [string[]]$Algorithm = 'SHA256',
     [ValidateSet('CSV', 'JSON')]
@@ -15,15 +15,16 @@ begin {
 }
 
 process {
+    $filesToHash = $Path
     if (Test-Path $Path -PathType Container) {
-        $Path = Get-ChildItem -Path $Path -File -Recurse
-        if ($null -eq $Path) {
+        $filesToHash = Get-ChildItem -Path $Path -File -Recurse | Select-Object -ExpandProperty FullName
+        if ($null -eq $filesToHash) {
             return
         }
     }
 
     Write-Output $Algorithm -PipelineVariable algo | ForEach-Object {
-        $hashes += Get-FileHash -Path $Path -Algorithm $algo | Select-Object Path, Hash, Algorithm
+        $hashes += Get-FileHash -Path $filesToHash -Algorithm $algo | Select-Object Path, Hash, Algorithm
     }
 }
 
