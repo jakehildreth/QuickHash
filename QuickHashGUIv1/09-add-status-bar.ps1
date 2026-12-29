@@ -202,27 +202,11 @@ $panel.Children.Add($btnHash)
 $resultsCollection = [GliderUI.System.Collections.ObjectModel.ObservableCollection[GliderUI.DataSource]]::new()
 
 $dataGrid = [DataGrid]::new()
-$dataGrid.AutoGenerateColumns = $false
+$dataGrid.AutoGenerateColumns = $true
 $dataGrid.CanUserSortColumns = $true
 $dataGrid.CanUserResizeColumns = $true
 $dataGrid.MaxHeight = 200
 $dataGrid.ItemsSource = $resultsCollection
-
-# Define columns manually for better control.
-$colPath = [DataGridTextColumn]::new()
-$colPath.Header = 'Path'
-$colPath.Binding = [GliderUI.Avalonia.Data.Binding]::new('Path')
-$dataGrid.Columns.Add($colPath)
-
-$colHash = [DataGridTextColumn]::new()
-$colHash.Header = 'Hash'
-$colHash.Binding = [GliderUI.Avalonia.Data.Binding]::new('Hash')
-$dataGrid.Columns.Add($colHash)
-
-$colAlgo = [DataGridTextColumn]::new()
-$colAlgo.Header = 'Algorithm'
-$colAlgo.Binding = [GliderUI.Avalonia.Data.Binding]::new('Algorithm')
-$dataGrid.Columns.Add($colAlgo)
 
 $panel.Children.Add($dataGrid)
 
