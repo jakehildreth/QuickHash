@@ -11,6 +11,10 @@ param(
 )
 
 begin {
+    # Set default display properties for QuickHash.Result objects.
+    # Path is kept in the object but hidden from default console output.
+    Update-TypeData -TypeName 'QuickHash.Result' -DefaultDisplayPropertySet @('DisplayPath', 'Hash', 'Algorithm') -Force
+
     $hashes = @()
 }
 
@@ -40,6 +44,7 @@ process {
                 DisplayPath = $displayPath
                 Hash = $_.Hash
                 Algorithm = $_.Algorithm
+                PSTypeName = 'QuickHash.Result'
             }
         }
     }
