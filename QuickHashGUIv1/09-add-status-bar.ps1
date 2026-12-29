@@ -15,8 +15,10 @@
 # ---------------------------------------------------------------------------
 
 # Import GliderUI namespaces so we can use [Window], [Button], etc.
+using namespace GliderUI
 using namespace GliderUI.Avalonia.Controls
 using namespace GliderUI.Avalonia.Platform.Storage
+using namespace GliderUI.Avalonia.Data
 
 # Auto-install GliderUI if it is not already available.
 if (-not (Get-Module -ListAvailable -Name GliderUI)) {
@@ -192,17 +194,37 @@ $btnHash.Classes.Add('accent')        # accent style for primary action
 $panel.Children.Add($btnHash)
 
 # ---------------------------------------------------------------------------
-# RESULTS TEXTBOX - new in step 07
+# RESULTS DATAGRID - new in step 07
 # ---------------------------------------------------------------------------
 
-# A read-only multi-line TextBox displays hash results.
-$txtResults = [TextBox]::new()
-$txtResults.IsReadOnly = $true
-$txtResults.AcceptsReturn = $true     # multi-line
-$txtResults.TextWrapping = 'Wrap'
-$txtResults.MaxHeight = 200
-$txtResults.Watermark = 'Hash results will appear here...'
-$panel.Children.Add($txtResults)
+# A DataGrid displays hash results in columns (Path, Hash, Algorithm).
+# DataGrid requires an ObservableCollection[DataSource] for data binding.
+$resultsCollection = [GliderUI.System.Collections.ObjectModel.ObservableCollection[GliderUI.DataSource]]::new()
+
+$dataGrid = [DataGrid]::new()
+$dataGrid.AutoGenerateColumns = $false
+$dataGrid.CanUserSortColumns = $true
+$dataGrid.CanUserResizeColumns = $true
+$dataGrid.MaxHeight = 200
+$dataGrid.ItemsSource = $resultsCollection
+
+# Define columns manually for better control.
+$colPath = [DataGridTextColumn]::new()
+$colPath.Header = 'Path'
+$colPath.Binding = [GliderUI.Avalonia.Data.Binding]::new('Path')
+$dataGrid.Columns.Add($colPath)
+
+$colHash = [DataGridTextColumn]::new()
+$colHash.Header = 'Hash'
+$colHash.Binding = [GliderUI.Avalonia.Data.Binding]::new('Hash')
+$dataGrid.Columns.Add($colHash)
+
+$colAlgo = [DataGridTextColumn]::new()
+$colAlgo.Header = 'Algorithm'
+$colAlgo.Binding = [GliderUI.Avalonia.Data.Binding]::new('Algorithm')
+$dataGrid.Columns.Add($colAlgo)
+
+$panel.Children.Add($dataGrid)
 
 # ---------------------------------------------------------------------------
 # WIRE HASH BUTTON - new in step 07
@@ -246,8 +268,16 @@ $btnHash.AddClick({
     # Store results for the copy buttons (step 08).
     $script:lastResults = $allResults
 
-    # Format results as readable text and display in the TextBox.
-    $txtResults.Text = ($allResults | Format-Table -AutoSize | Out-String)
+    # Populate the DataGrid with results.
+    $resultsCollection.Clear()
+    foreach ($result in $allResults) {
+        $dataSource = [GliderUI.DataSource]@{
+            Path = $result.Path
+            Hash = $result.Hash
+            Algorithm = $result.Algorithm
+        }
+        $resultsCollection.Add($dataSource)
+    }
 
     # Update status bar to show hashing is done (step 09).
     $statusBar.Text = 'Done'

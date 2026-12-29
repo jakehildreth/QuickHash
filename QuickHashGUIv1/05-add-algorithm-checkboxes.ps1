@@ -15,8 +15,10 @@
 # ---------------------------------------------------------------------------
 
 # Import GliderUI namespaces so we can use [Window], [Button], etc.
+using namespace GliderUI
 using namespace GliderUI.Avalonia.Controls
 using namespace GliderUI.Avalonia.Platform.Storage
+using namespace GliderUI.Avalonia.Data
 
 # Auto-install GliderUI if it is not already available.
 if (-not (Get-Module -ListAvailable -Name GliderUI)) {
