@@ -39,7 +39,7 @@
         ]
       },
       "menu": null,
-      "script": "$script:lastResults = @()\n$quickHashScript = Join-Path $PSScriptRoot '../../Get-QuickHash.ps1'\n\n\n\n\n\n"
+      "script": "$script:lastResults = @()\n$quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'\n\n\n\n\n\n"
     }
   ]
 }

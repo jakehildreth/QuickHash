@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-    QuickHash GUI XAML Tutorial - Step 08
+    QuickHash GUI XAML Tutorial - Step 07
 .DESCRIPTION
-    Adds Copy JSON and Copy CSV buttons using Set-Clipboard.
+    Calls Get-QuickHash.ps1 and displays results in a TextBox.
     This script includes a GUI Creator project and can be opened in the designer.
 .NOTES
-    Run: pwsh ./08-add-copy-buttons.ps1
+    Run: pwsh ./07-wire-hash-button.ps1
 #>
 #Requires -Version 7.4
 using namespace GliderUI
@@ -134,32 +134,28 @@ $formMainXaml = @'
         <CheckBox x:Name="chkSHA512" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="440,280,0,0" Width="96" Height="32" Content="SHA512" />
         <Button x:Name="btnHash" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,328,0,0" Width="100" Height="32" Content="Hash" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Classes="accent" IsEnabled="False" />
         <TextBox x:Name="txtResults" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,376,0,0" Width="652" Height="160" Watermark="Hash results will appear here..." AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
-        <Button x:Name="btnCopyJson" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,552,0,0" Width="104" Height="32" Content="Copy JSON" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
-        <Button x:Name="btnCopyCsv" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="136,552,0,0" Width="104" Height="32" Content="Copy CSV" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
     </Grid>
 </Window>
 '@
 $formMain = [AvaloniaRuntimeXamlLoader]::Parse($formMainXaml, $null)
 Set-WindowIcon $formMain
-$label1      = $formMain.FindControl('label1')
-$button1     = $formMain.FindControl('button1')
-$button2     = $formMain.FindControl('button2')
-$listbox1    = $formMain.FindControl('listbox1')
-$algoLabel   = $formMain.FindControl('algoLabel')
-$chkMD5      = $formMain.FindControl('chkMD5')
-$chkSHA1     = $formMain.FindControl('chkSHA1')
-$chkSHA256   = $formMain.FindControl('chkSHA256')
-$chkSHA384   = $formMain.FindControl('chkSHA384')
-$chkSHA512   = $formMain.FindControl('chkSHA512')
-$btnHash     = $formMain.FindControl('btnHash')
-$txtResults  = $formMain.FindControl('txtResults')
-$btnCopyJson = $formMain.FindControl('btnCopyJson')
-$btnCopyCsv  = $formMain.FindControl('btnCopyCsv')
+$label1     = $formMain.FindControl('label1')
+$button1    = $formMain.FindControl('button1')
+$button2    = $formMain.FindControl('button2')
+$listbox1   = $formMain.FindControl('listbox1')
+$algoLabel  = $formMain.FindControl('algoLabel')
+$chkMD5     = $formMain.FindControl('chkMD5')
+$chkSHA1    = $formMain.FindControl('chkSHA1')
+$chkSHA256  = $formMain.FindControl('chkSHA256')
+$chkSHA384  = $formMain.FindControl('chkSHA384')
+$chkSHA512  = $formMain.FindControl('chkSHA512')
+$btnHash    = $formMain.FindControl('btnHash')
+$txtResults = $formMain.FindControl('txtResults')
 #endregion
 
 #region Script - formMain
 $script:lastResults = @()
-$quickHashScript = Join-Path $PSScriptRoot '../../Get-QuickHash.ps1'
+$quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'
 
 $button1_Click = {
     param ($argumentList, $s, $e)
@@ -201,24 +197,12 @@ $btnHash_Click = {
     $txtResults.Text = ($script:lastResults | Format-Table DisplayPath, Hash, Algorithm -AutoSize | Out-String)
     $statusBar.Text = "Done"
 }
-
-$btnCopyJson_Click = {
-    param ($argumentList, $s, $e)
-    if ($script:lastResults.Count -gt 0) { $script:lastResults | ConvertTo-Json | Set-Clipboard }
-}
-
-$btnCopyCsv_Click = {
-    param ($argumentList, $s, $e)
-    if ($script:lastResults.Count -gt 0) { $script:lastResults | ConvertTo-Csv | Set-Clipboard }
-}
 #endregion
 
 #region Event wiring - formMain
 $button1.AddClick($button1_Click)
 $button2.AddClick($button2_Click)
 $btnHash.AddClick($btnHash_Click)
-$btnCopyJson.AddClick($btnCopyJson_Click)
-$btnCopyCsv.AddClick($btnCopyCsv_Click)
 #endregion
 
 $formMain.Show()
@@ -295,47 +279,30 @@ bHRzIHdpbGwgYXBwZWFyIGhlcmUuLi4iLCJQYXNzd29yZENoYXIiOiIiLCJBY2NlcHRzUmV0dXJuIjp0
 IjpmYWxzZSwiSXNSZWFkT25seSI6dHJ1ZSwiTWF4TGVuZ3RoIjoiIiwiVGV4dFdyYXBwaW5nIjoiV3JhcCIsIlRleHRBbGlnbm1l
 bnQiOiJMZWZ0IiwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQiOiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJG
 b250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFsIiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxl
-ZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwiQ3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6e319LHsi
-aWQiOiJjMjUiLCJ0eXBlIjoiQnV0dG9uIiwibmFtZSI6ImJ0bkNvcHlKc29uIiwieCI6MjQsInkiOjU1MiwidyI6MTA0LCJoIjoz
-MiwicHJvcHMiOnsiQ29udGVudCI6IkNvcHkgSlNPTiIsIkhvcml6b250YWxDb250ZW50QWxpZ25tZW50IjoiQ2VudGVyIiwiVmVy
-dGljYWxDb250ZW50QWxpZ25tZW50IjoiQ2VudGVyIiwiSXNEZWZhdWx0IjpmYWxzZSwiSXNDYW5jZWwiOmZhbHNlLCJCYWNrZ3Jv
-dW5kIjoiIiwiRm9yZWdyb3VuZCI6IiIsIkZvbnRGYW1pbHkiOiIiLCJGb250U2l6ZSI6IiIsIkZvbnRXZWlnaHQiOiJOb3JtYWwi
-LCJGb250U3R5bGUiOiJOb3JtYWwiLCJPcGFjaXR5IjoxLCJDbGFzc2VzIjoiIiwiSXNFbmFibGVkIjp0cnVlLCJJc1Zpc2libGUi
-OnRydWUsIlRvb2xUaXAiOiIiLCJDdXJzb3IiOiIiLCJUYWciOiIifSwiZXZlbnRzIjp7IkNsaWNrIjoiYnRuQ29weUpzb25fQ2xp
-Y2sifX0seyJpZCI6ImMyNiIsInR5cGUiOiJCdXR0b24iLCJuYW1lIjoiYnRuQ29weUNzdiIsIngiOjEzNiwieSI6NTUyLCJ3Ijox
-MDQsImgiOjMyLCJwcm9wcyI6eyJDb250ZW50IjoiQ29weSBDU1YiLCJIb3Jpem9udGFsQ29udGVudEFsaWdubWVudCI6IkNlbnRl
-ciIsIlZlcnRpY2FsQ29udGVudEFsaWdubWVudCI6IkNlbnRlciIsIklzRGVmYXVsdCI6ZmFsc2UsIklzQ2FuY2VsIjpmYWxzZSwi
-QmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQiOiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0Ijoi
-Tm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFsIiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNW
-aXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwiQ3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6eyJDbGljayI6ImJ0bkNvcHlD
-c3ZfQ2xpY2sifX1dXX0sIm1lbnUiOm51bGwsInNjcmlwdCI6IiRzY3JpcHQ6bGFzdFJlc3VsdHMgPSBAKClcbiRxdWlja0hhc2hT
-Y3JpcHQgPSBKb2luLVBhdGggJFBTU2NyaXB0Um9vdCAnLi4vLi4vR2V0LVF1aWNrSGFzaC5wczEnXG5cbiRidXR0b24xX0NsaWNr
-ID0ge1xuICAgIHBhcmFtICgkYXJndW1lbnRMaXN0LCAkcywgJGUpXG4gICAgJG9wdGlvbnMgPSBbR2xpZGVyVUkuQXZhbG9uaWEu
-UGxhdGZvcm0uU3RvcmFnZS5GaWxlUGlja2VyT3Blbk9wdGlvbnNdOjpuZXcoKVxuICAgICRvcHRpb25zLlRpdGxlID0gXCJTZWxl
-Y3QgRmlsZXNcIlxuICAgICRvcHRpb25zLkFsbG93TXVsdGlwbGUgPSAkdHJ1ZVxuICAgICRmaWxlcyA9ICRmb3JtTWFpbi5TdG9y
-YWdlUHJvdmlkZXIuT3BlbkZpbGVQaWNrZXJBc3luYygkb3B0aW9ucykuV2FpdEZvckNvbXBsZXRlZCgpXG4gICAgZm9yZWFjaCAo
-JGZpbGUgaW4gJGZpbGVzKSB7XG4gICAgICAgICRsaXN0Ym94MS5JdGVtcy5BZGQoW1N5c3RlbS5VcmldOjpVbmVzY2FwZURhdGFT
-dHJpbmcoJGZpbGUuUGF0aC5BYnNvbHV0ZVBhdGgpKVxuICAgIH1cbiAgICBpZiAoJGxpc3Rib3gxLkl0ZW1zLkNvdW50IC1ndCAw
-KSB7ICRidG5IYXNoLklzRW5hYmxlZCA9ICR0cnVlIH1cbn1cblxuJGJ1dHRvbjJfQ2xpY2sgPSB7XG4gICAgcGFyYW0gKCRhcmd1
-bWVudExpc3QsICRzLCAkZSlcbiAgICAkb3B0aW9ucyA9IFtHbGlkZXJVSS5BdmFsb25pYS5QbGF0Zm9ybS5TdG9yYWdlLkZvbGRl
-clBpY2tlck9wZW5PcHRpb25zXTo6bmV3KClcbiAgICAkb3B0aW9ucy5UaXRsZSA9IFwiU2VsZWN0IEZvbGRlclwiXG4gICAgJGZv
-bGRlciA9ICRmb3JtTWFpbi5TdG9yYWdlUHJvdmlkZXIuT3BlbkZvbGRlclBpY2tlckFzeW5jKCRvcHRpb25zKS5XYWl0Rm9yQ29t
-cGxldGVkKClcbiAgICBpZiAoJGZvbGRlcikge1xuICAgICAgICAkbGlzdGJveDEuSXRlbXMuQWRkKFtTeXN0ZW0uVXJpXTo6VW5l
-c2NhcGVEYXRhU3RyaW5nKCRmb2xkZXIuUGF0aC5BYnNvbHV0ZVBhdGgpKVxuICAgICAgICAkYnRuSGFzaC5Jc0VuYWJsZWQgPSAk
-dHJ1ZVxuICAgIH1cbn1cblxuJGJ0bkhhc2hfQ2xpY2sgPSB7XG4gICAgcGFyYW0gKCRhcmd1bWVudExpc3QsICRzLCAkZSlcbiAg
-ICAkc3RhdHVzQmFyLlRleHQgPSBcIkhhc2hpbmcuLi5cIlxuICAgICRhbGdvcml0aG1zID0gQCgpXG4gICAgaWYgKCRjaGtNRDUu
-SXNDaGVja2VkKSB7ICRhbGdvcml0aG1zICs9IFwiTUQ1XCIgfVxuICAgIGlmICgkY2hrU0hBMS5Jc0NoZWNrZWQpIHsgJGFsZ29y
-aXRobXMgKz0gXCJTSEExXCIgfVxuICAgIGlmICgkY2hrU0hBMjU2LklzQ2hlY2tlZCkgeyAkYWxnb3JpdGhtcyArPSBcIlNIQTI1
-NlwiIH1cbiAgICBpZiAoJGNoa1NIQTM4NC5Jc0NoZWNrZWQpIHsgJGFsZ29yaXRobXMgKz0gXCJTSEEzODRcIiB9XG4gICAgaWYg
-KCRjaGtTSEE1MTIuSXNDaGVja2VkKSB7ICRhbGdvcml0aG1zICs9IFwiU0hBNTEyXCIgfVxuICAgIGlmICgkYWxnb3JpdGhtcy5D
-b3VudCAtZXEgMCkgeyAkYWxnb3JpdGhtcyA9IEAoXCJTSEEyNTZcIikgfVxuICAgICRzY3JpcHQ6bGFzdFJlc3VsdHMgPSBAKClc
-biAgICBmb3JlYWNoICgkaXRlbSBpbiAkbGlzdGJveDEuSXRlbXMpIHtcbiAgICAgICAgJHNjcmlwdDpsYXN0UmVzdWx0cyArPSAm
-ICRxdWlja0hhc2hTY3JpcHQgLVBhdGggJGl0ZW0gLUFsZ29yaXRobSAkYWxnb3JpdGhtcyAtUGFzc1RocnVcbiAgICB9XG4gICAg
-JHR4dFJlc3VsdHMuVGV4dCA9ICgkc2NyaXB0Omxhc3RSZXN1bHRzIHwgRm9ybWF0LVRhYmxlIERpc3BsYXlQYXRoLCBIYXNoLCBB
-bGdvcml0aG0gLUF1dG9TaXplIHwgT3V0LVN0cmluZylcbiAgICAkc3RhdHVzQmFyLlRleHQgPSBcIkRvbmVcIlxufVxuXG4kYnRu
-Q29weUpzb25fQ2xpY2sgPSB7XG4gICAgcGFyYW0gKCRhcmd1bWVudExpc3QsICRzLCAkZSlcbiAgICBpZiAoJHNjcmlwdDpsYXN0
-UmVzdWx0cy5Db3VudCAtZ3QgMCkgeyAkc2NyaXB0Omxhc3RSZXN1bHRzIHwgQ29udmVydFRvLUpzb24gfCBTZXQtQ2xpcGJvYXJk
-IH1cbn1cblxuJGJ0bkNvcHlDc3ZfQ2xpY2sgPSB7XG4gICAgcGFyYW0gKCRhcmd1bWVudExpc3QsICRzLCAkZSlcbiAgICBpZiAo
-JHNjcmlwdDpsYXN0UmVzdWx0cy5Db3VudCAtZ3QgMCkgeyAkc2NyaXB0Omxhc3RSZXN1bHRzIHwgQ29udmVydFRvLUNzdiB8IFNl
-dC1DbGlwYm9hcmQgfVxufVxuIn1dfQ==
+ZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwiQ3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6e319XV19
+LCJtZW51IjpudWxsLCJzY3JpcHQiOiIkc2NyaXB0Omxhc3RSZXN1bHRzID0gQCgpXG4kcXVpY2tIYXNoU2NyaXB0ID0gSm9pbi1Q
+YXRoICRQU1NjcmlwdFJvb3QgJy4uL0dldC1RdWlja0hhc2gucHMxJ1xuXG4kYnV0dG9uMV9DbGljayA9IHtcbiAgICBwYXJhbSAo
+JGFyZ3VtZW50TGlzdCwgJHMsICRlKVxuICAgICRvcHRpb25zID0gW0dsaWRlclVJLkF2YWxvbmlhLlBsYXRmb3JtLlN0b3JhZ2Uu
+RmlsZVBpY2tlck9wZW5PcHRpb25zXTo6bmV3KClcbiAgICAkb3B0aW9ucy5UaXRsZSA9IFwiU2VsZWN0IEZpbGVzXCJcbiAgICAk
+b3B0aW9ucy5BbGxvd011bHRpcGxlID0gJHRydWVcbiAgICAkZmlsZXMgPSAkZm9ybU1haW4uU3RvcmFnZVByb3ZpZGVyLk9wZW5G
+aWxlUGlja2VyQXN5bmMoJG9wdGlvbnMpLldhaXRGb3JDb21wbGV0ZWQoKVxuICAgIGZvcmVhY2ggKCRmaWxlIGluICRmaWxlcykg
+e1xuICAgICAgICAkbGlzdGJveDEuSXRlbXMuQWRkKFtTeXN0ZW0uVXJpXTo6VW5lc2NhcGVEYXRhU3RyaW5nKCRmaWxlLlBhdGgu
+QWJzb2x1dGVQYXRoKSlcbiAgICB9XG4gICAgaWYgKCRsaXN0Ym94MS5JdGVtcy5Db3VudCAtZ3QgMCkgeyAkYnRuSGFzaC5Jc0Vu
+YWJsZWQgPSAkdHJ1ZSB9XG59XG5cbiRidXR0b24yX0NsaWNrID0ge1xuICAgIHBhcmFtICgkYXJndW1lbnRMaXN0LCAkcywgJGUp
+XG4gICAgJG9wdGlvbnMgPSBbR2xpZGVyVUkuQXZhbG9uaWEuUGxhdGZvcm0uU3RvcmFnZS5Gb2xkZXJQaWNrZXJPcGVuT3B0aW9u
+c106Om5ldygpXG4gICAgJG9wdGlvbnMuVGl0bGUgPSBcIlNlbGVjdCBGb2xkZXJcIlxuICAgICRmb2xkZXIgPSAkZm9ybU1haW4u
+U3RvcmFnZVByb3ZpZGVyLk9wZW5Gb2xkZXJQaWNrZXJBc3luYygkb3B0aW9ucykuV2FpdEZvckNvbXBsZXRlZCgpXG4gICAgaWYg
+KCRmb2xkZXIpIHtcbiAgICAgICAgJGxpc3Rib3gxLkl0ZW1zLkFkZChbU3lzdGVtLlVyaV06OlVuZXNjYXBlRGF0YVN0cmluZygk
+Zm9sZGVyLlBhdGguQWJzb2x1dGVQYXRoKSlcbiAgICAgICAgJGJ0bkhhc2guSXNFbmFibGVkID0gJHRydWVcbiAgICB9XG59XG5c
+biRidG5IYXNoX0NsaWNrID0ge1xuICAgIHBhcmFtICgkYXJndW1lbnRMaXN0LCAkcywgJGUpXG4gICAgJHN0YXR1c0Jhci5UZXh0
+ID0gXCJIYXNoaW5nLi4uXCJcbiAgICAkYWxnb3JpdGhtcyA9IEAoKVxuICAgIGlmICgkY2hrTUQ1LklzQ2hlY2tlZCkgeyAkYWxn
+b3JpdGhtcyArPSBcIk1ENVwiIH1cbiAgICBpZiAoJGNoa1NIQTEuSXNDaGVja2VkKSB7ICRhbGdvcml0aG1zICs9IFwiU0hBMVwi
+IH1cbiAgICBpZiAoJGNoa1NIQTI1Ni5Jc0NoZWNrZWQpIHsgJGFsZ29yaXRobXMgKz0gXCJTSEEyNTZcIiB9XG4gICAgaWYgKCRj
+aGtTSEEzODQuSXNDaGVja2VkKSB7ICRhbGdvcml0aG1zICs9IFwiU0hBMzg0XCIgfVxuICAgIGlmICgkY2hrU0hBNTEyLklzQ2hl
+Y2tlZCkgeyAkYWxnb3JpdGhtcyArPSBcIlNIQTUxMlwiIH1cbiAgICBpZiAoJGFsZ29yaXRobXMuQ291bnQgLWVxIDApIHsgJGFs
+Z29yaXRobXMgPSBAKFwiU0hBMjU2XCIpIH1cbiAgICAkc2NyaXB0Omxhc3RSZXN1bHRzID0gQCgpXG4gICAgZm9yZWFjaCAoJGl0
+ZW0gaW4gJGxpc3Rib3gxLkl0ZW1zKSB7XG4gICAgICAgICRzY3JpcHQ6bGFzdFJlc3VsdHMgKz0gJiAkcXVpY2tIYXNoU2NyaXB0
+IC1QYXRoICRpdGVtIC1BbGdvcml0aG0gJGFsZ29yaXRobXMgLVBhc3NUaHJ1XG4gICAgfVxuICAgICR0eHRSZXN1bHRzLlRleHQg
+PSAoJHNjcmlwdDpsYXN0UmVzdWx0cyB8IEZvcm1hdC1UYWJsZSBEaXNwbGF5UGF0aCwgSGFzaCwgQWxnb3JpdGhtIC1BdXRvU2l6
+ZSB8IE91dC1TdHJpbmcpXG4gICAgJHN0YXR1c0Jhci5UZXh0ID0gXCJEb25lXCJcbn1cblxuXG4ifV19
 #>

@@ -1,6 +1,6 @@
 ﻿BeforeDiscovery {
     $scriptFiles = Get-ChildItem -Path $PSScriptRoot -Filter '*.ps1' -File |
-        Where-Object { $_.Name -notlike '*.Tests.ps1' } |
+        Where-Object { $_.Name -match '^0[1-9]-' } |
         ForEach-Object { @{ Name = $_.Name; FullName = $_.FullName } }
 }
 
