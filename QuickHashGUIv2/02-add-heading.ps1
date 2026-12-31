@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-    QuickHash GUI XAML Tutorial - Step 01
+    QuickHash GUI XAML Tutorial - Step 02
 .DESCRIPTION
-    Creates a fixed-size window from XAML with an empty Grid.
+    Adds a TextBlock heading and retrieves it with FindControl.
     This script includes a GUI Creator project and can be opened in the designer.
 .NOTES
-    Run: pwsh ./01-empty-window.ps1
+    Run: pwsh ./02-add-heading.ps1
 #>
 #Requires -Version 7.4
 using namespace GliderUI
@@ -121,16 +121,19 @@ $formMainXaml = @'
         Height="600"
         WindowStartupLocation="CenterScreen"
         CanResize="False">
-    <Grid />
+    <Grid>
+        <TextBlock x:Name="label1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="245,8,0,0" Width="210" Height="40" Text="QuickHash GUI" TextAlignment="Center" FontSize="28" FontWeight="Bold" />
+    </Grid>
 </Window>
 '@
 $formMain = [AvaloniaRuntimeXamlLoader]::Parse($formMainXaml, $null)
 Set-WindowIcon $formMain
+$label1 = $formMain.FindControl('label1')
 #endregion
 
 #region Script - formMain
 $script:lastResults = @()
-$quickHashScript = Join-Path $PSScriptRoot '../../Get-QuickHash.ps1'
+$quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'
 #endregion
 
 $formMain.Show()
@@ -144,7 +147,12 @@ aWdodCI6IiIsIldpbmRvd1N0YXJ0dXBMb2NhdGlvbiI6IkNlbnRlclNjcmVlbiIsIkNhblJlc2l6ZSI6
 aXplIjp0cnVlLCJDYW5NYXhpbWl6ZSI6dHJ1ZSwiVG9wbW9zdCI6ZmFsc2UsIlNob3dJblRhc2tiYXIiOnRydWUsIkdsaWRlclVJ
 U2V0dXAiOiJJbnN0YWxsSWZNaXNzaW5nIiwiSWNvbiI6IkdsaWRlclVJIiwiUmVxdWVzdGVkVGhlbWVWYXJpYW50IjoiRGVmYXVs
 dCIsIkV4dGVuZENsaWVudEFyZWFUb0RlY29yYXRpb25zSGludCI6ZmFsc2UsIkJhY2tncm91bmQiOiIiLCJGb250RmFtaWx5Ijoi
-IiwiRm9udFNpemUiOiIifSwiZXZlbnRzIjp7fSwic2xvdHMiOltbXV19LCJtZW51IjpudWxsLCJzY3JpcHQiOiIkc2NyaXB0Omxh
-c3RSZXN1bHRzID0gQCgpXG4kcXVpY2tIYXNoU2NyaXB0ID0gSm9pbi1QYXRoICRQU1NjcmlwdFJvb3QgJy4uLy4uL0dldC1RdWlj
-a0hhc2gucHMxJ1xuXG5cblxuXG5cbiJ9XX0=
+IiwiRm9udFNpemUiOiIifSwiZXZlbnRzIjp7fSwic2xvdHMiOltbeyJpZCI6ImMxNCIsInR5cGUiOiJUZXh0QmxvY2siLCJuYW1l
+IjoibGFiZWwxIiwieCI6MjQ1LCJ5Ijo4LCJ3IjoyMTAsImgiOjQwLCJwcm9wcyI6eyJUZXh0IjoiUXVpY2tIYXNoIEdVSSIsIlRl
+eHRXcmFwcGluZyI6Ik5vV3JhcCIsIlRleHRBbGlnbm1lbnQiOiJDZW50ZXIiLCJUZXh0VHJpbW1pbmciOiJOb25lIiwiQmFja2dy
+b3VuZCI6IiIsIkZvcmVncm91bmQiOiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOjI4LCJGb250V2VpZ2h0IjoiQm9sZCIs
+IkZvbnRTdHlsZSI6Ik5vcm1hbCIsIk9wYWNpdHkiOjEsIkNsYXNzZXMiOiIiLCJJc0VuYWJsZWQiOnRydWUsIklzVmlzaWJsZSI6
+dHJ1ZSwiVG9vbFRpcCI6IiIsIkN1cnNvciI6IiIsIlRhZyI6IiJ9LCJldmVudHMiOnt9fV1dfSwibWVudSI6bnVsbCwic2NyaXB0
+IjoiJHNjcmlwdDpsYXN0UmVzdWx0cyA9IEAoKVxuJHF1aWNrSGFzaFNjcmlwdCA9IEpvaW4tUGF0aCAkUFNTY3JpcHRSb290ICcu
+Li9HZXQtUXVpY2tIYXNoLnBzMSdcblxuXG5cblxuXG4ifV19
 #>

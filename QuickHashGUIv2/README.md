@@ -47,7 +47,7 @@ pwsh ./09-add-status-bar.ps1
 
 ## License
 
-MIT License w/Commons Clause - see [LICENSE](../../LICENSE) file for details.
+MIT License w/Commons Clause - see [LICENSE](../LICENSE) file for details.
 
 ---
 

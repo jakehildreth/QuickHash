@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-    QuickHash GUI XAML Tutorial - Step 01
+    QuickHash GUI XAML Tutorial - Step 04
 .DESCRIPTION
-    Creates a fixed-size window from XAML with an empty Grid.
+    Adds a ListBox and wires StorageProvider file and folder dialogs.
     This script includes a GUI Creator project and can be opened in the designer.
 .NOTES
-    Run: pwsh ./01-empty-window.ps1
+    Run: pwsh ./04-wire-file-buttons.ps1
 #>
 #Requires -Version 7.4
 using namespace GliderUI
@@ -121,16 +121,53 @@ $formMainXaml = @'
         Height="600"
         WindowStartupLocation="CenterScreen"
         CanResize="False">
-    <Grid />
+    <Grid>
+        <TextBlock x:Name="label1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="245,8,0,0" Width="210" Height="40" Text="QuickHash GUI" TextAlignment="Center" FontSize="28" FontWeight="Bold" />
+        <Button x:Name="button1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,56,0,0" Width="104" Height="32" Content="Select Files" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        <Button x:Name="button2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="136,56,0,0" Width="112" Height="32" Content="Select Folder" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        <ListBox x:Name="listbox1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,96,0,0" Width="656" Height="140" />
+    </Grid>
 </Window>
 '@
 $formMain = [AvaloniaRuntimeXamlLoader]::Parse($formMainXaml, $null)
 Set-WindowIcon $formMain
+$label1   = $formMain.FindControl('label1')
+$button1  = $formMain.FindControl('button1')
+$button2  = $formMain.FindControl('button2')
+$listbox1 = $formMain.FindControl('listbox1')
 #endregion
 
 #region Script - formMain
 $script:lastResults = @()
-$quickHashScript = Join-Path $PSScriptRoot '../../Get-QuickHash.ps1'
+$quickHashScript = Join-Path $PSScriptRoot '../Get-QuickHash.ps1'
+
+$button1_Click = {
+    param ($argumentList, $s, $e)
+    $options = [GliderUI.Avalonia.Platform.Storage.FilePickerOpenOptions]::new()
+    $options.Title = "Select Files"
+    $options.AllowMultiple = $true
+    $files = $formMain.StorageProvider.OpenFilePickerAsync($options).WaitForCompleted()
+    foreach ($file in $files) {
+        $listbox1.Items.Add([System.Uri]::UnescapeDataString($file.Path.AbsolutePath))
+    }
+    if ($listbox1.Items.Count -gt 0) { $btnHash.IsEnabled = $true }
+}
+
+$button2_Click = {
+    param ($argumentList, $s, $e)
+    $options = [GliderUI.Avalonia.Platform.Storage.FolderPickerOpenOptions]::new()
+    $options.Title = "Select Folder"
+    $folder = $formMain.StorageProvider.OpenFolderPickerAsync($options).WaitForCompleted()
+    if ($folder) {
+        $listbox1.Items.Add([System.Uri]::UnescapeDataString($folder.Path.AbsolutePath))
+        $btnHash.IsEnabled = $true
+    }
+}
+#endregion
+
+#region Event wiring - formMain
+$button1.AddClick($button1_Click)
+$button2.AddClick($button2_Click)
 #endregion
 
 $formMain.Show()
@@ -144,7 +181,41 @@ aWdodCI6IiIsIldpbmRvd1N0YXJ0dXBMb2NhdGlvbiI6IkNlbnRlclNjcmVlbiIsIkNhblJlc2l6ZSI6
 aXplIjp0cnVlLCJDYW5NYXhpbWl6ZSI6dHJ1ZSwiVG9wbW9zdCI6ZmFsc2UsIlNob3dJblRhc2tiYXIiOnRydWUsIkdsaWRlclVJ
 U2V0dXAiOiJJbnN0YWxsSWZNaXNzaW5nIiwiSWNvbiI6IkdsaWRlclVJIiwiUmVxdWVzdGVkVGhlbWVWYXJpYW50IjoiRGVmYXVs
 dCIsIkV4dGVuZENsaWVudEFyZWFUb0RlY29yYXRpb25zSGludCI6ZmFsc2UsIkJhY2tncm91bmQiOiIiLCJGb250RmFtaWx5Ijoi
-IiwiRm9udFNpemUiOiIifSwiZXZlbnRzIjp7fSwic2xvdHMiOltbXV19LCJtZW51IjpudWxsLCJzY3JpcHQiOiIkc2NyaXB0Omxh
-c3RSZXN1bHRzID0gQCgpXG4kcXVpY2tIYXNoU2NyaXB0ID0gSm9pbi1QYXRoICRQU1NjcmlwdFJvb3QgJy4uLy4uL0dldC1RdWlj
-a0hhc2gucHMxJ1xuXG5cblxuXG5cbiJ9XX0=
+IiwiRm9udFNpemUiOiIifSwiZXZlbnRzIjp7fSwic2xvdHMiOltbeyJpZCI6ImMxNCIsInR5cGUiOiJUZXh0QmxvY2siLCJuYW1l
+IjoibGFiZWwxIiwieCI6MjQ1LCJ5Ijo4LCJ3IjoyMTAsImgiOjQwLCJwcm9wcyI6eyJUZXh0IjoiUXVpY2tIYXNoIEdVSSIsIlRl
+eHRXcmFwcGluZyI6Ik5vV3JhcCIsIlRleHRBbGlnbm1lbnQiOiJDZW50ZXIiLCJUZXh0VHJpbW1pbmciOiJOb25lIiwiQmFja2dy
+b3VuZCI6IiIsIkZvcmVncm91bmQiOiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOjI4LCJGb250V2VpZ2h0IjoiQm9sZCIs
+IkZvbnRTdHlsZSI6Ik5vcm1hbCIsIk9wYWNpdHkiOjEsIkNsYXNzZXMiOiIiLCJJc0VuYWJsZWQiOnRydWUsIklzVmlzaWJsZSI6
+dHJ1ZSwiVG9vbFRpcCI6IiIsIkN1cnNvciI6IiIsIlRhZyI6IiJ9LCJldmVudHMiOnt9fSx7ImlkIjoiYzciLCJ0eXBlIjoiQnV0
+dG9uIiwibmFtZSI6ImJ1dHRvbjEiLCJ4IjoyNCwieSI6NTYsInciOjEwNCwiaCI6MzIsInByb3BzIjp7IkNvbnRlbnQiOiJTZWxl
+Y3QgRmlsZXMiLCJIb3Jpem9udGFsQ29udGVudEFsaWdubWVudCI6IkNlbnRlciIsIlZlcnRpY2FsQ29udGVudEFsaWdubWVudCI6
+IkNlbnRlciIsIklzRGVmYXVsdCI6ZmFsc2UsIklzQ2FuY2VsIjpmYWxzZSwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQiOiIi
+LCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFsIiwi
+T3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwiQ3Vy
+c29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6eyJDbGljayI6ImJ1dHRvbjFfQ2xpY2sifX0seyJpZCI6ImM4IiwidHlwZSI6IkJ1
+dHRvbiIsIm5hbWUiOiJidXR0b24yIiwieCI6MTM2LCJ5Ijo1NiwidyI6MTEyLCJoIjozMiwicHJvcHMiOnsiQ29udGVudCI6IlNl
+bGVjdCBGb2xkZXIiLCJIb3Jpem9udGFsQ29udGVudEFsaWdubWVudCI6IkNlbnRlciIsIlZlcnRpY2FsQ29udGVudEFsaWdubWVu
+dCI6IkNlbnRlciIsIklzRGVmYXVsdCI6ZmFsc2UsIklzQ2FuY2VsIjpmYWxzZSwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQi
+OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
+IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
+Q3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6eyJDbGljayI6ImJ1dHRvbjJfQ2xpY2sifX0seyJpZCI6ImM5IiwidHlwZSI6
+Ikxpc3RCb3giLCJuYW1lIjoibGlzdGJveDEiLCJ4IjoyNCwieSI6OTYsInciOjY1NiwiaCI6MTQwLCJwcm9wcyI6eyJJdGVtcyI6
+IiIsIlNlbGVjdGVkSW5kZXgiOi0xLCJTZWxlY3Rpb25Nb2RlIjoiU2luZ2xlIiwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQi
+OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
+IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
+Q3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6e319XV19LCJtZW51IjpudWxsLCJzY3JpcHQiOiIkc2NyaXB0Omxhc3RSZXN1
+bHRzID0gQCgpXG4kcXVpY2tIYXNoU2NyaXB0ID0gSm9pbi1QYXRoICRQU1NjcmlwdFJvb3QgJy4uL0dldC1RdWlja0hhc2gucHMx
+J1xuXG4kYnV0dG9uMV9DbGljayA9IHtcbiAgICBwYXJhbSAoJGFyZ3VtZW50TGlzdCwgJHMsICRlKVxuICAgICRvcHRpb25zID0g
+W0dsaWRlclVJLkF2YWxvbmlhLlBsYXRmb3JtLlN0b3JhZ2UuRmlsZVBpY2tlck9wZW5PcHRpb25zXTo6bmV3KClcbiAgICAkb3B0
+aW9ucy5UaXRsZSA9IFwiU2VsZWN0IEZpbGVzXCJcbiAgICAkb3B0aW9ucy5BbGxvd011bHRpcGxlID0gJHRydWVcbiAgICAkZmls
+ZXMgPSAkZm9ybU1haW4uU3RvcmFnZVByb3ZpZGVyLk9wZW5GaWxlUGlja2VyQXN5bmMoJG9wdGlvbnMpLldhaXRGb3JDb21wbGV0
+ZWQoKVxuICAgIGZvcmVhY2ggKCRmaWxlIGluICRmaWxlcykge1xuICAgICAgICAkbGlzdGJveDEuSXRlbXMuQWRkKFtTeXN0ZW0u
+VXJpXTo6VW5lc2NhcGVEYXRhU3RyaW5nKCRmaWxlLlBhdGguQWJzb2x1dGVQYXRoKSlcbiAgICB9XG4gICAgaWYgKCRsaXN0Ym94
+MS5JdGVtcy5Db3VudCAtZ3QgMCkgeyAkYnRuSGFzaC5Jc0VuYWJsZWQgPSAkdHJ1ZSB9XG59XG5cbiRidXR0b24yX0NsaWNrID0g
+e1xuICAgIHBhcmFtICgkYXJndW1lbnRMaXN0LCAkcywgJGUpXG4gICAgJG9wdGlvbnMgPSBbR2xpZGVyVUkuQXZhbG9uaWEuUGxh
+dGZvcm0uU3RvcmFnZS5Gb2xkZXJQaWNrZXJPcGVuT3B0aW9uc106Om5ldygpXG4gICAgJG9wdGlvbnMuVGl0bGUgPSBcIlNlbGVj
+dCBGb2xkZXJcIlxuICAgICRmb2xkZXIgPSAkZm9ybU1haW4uU3RvcmFnZVByb3ZpZGVyLk9wZW5Gb2xkZXJQaWNrZXJBc3luYygk
+b3B0aW9ucykuV2FpdEZvckNvbXBsZXRlZCgpXG4gICAgaWYgKCRmb2xkZXIpIHtcbiAgICAgICAgJGxpc3Rib3gxLkl0ZW1zLkFk
+ZChbU3lzdGVtLlVyaV06OlVuZXNjYXBlRGF0YVN0cmluZygkZm9sZGVyLlBhdGguQWJzb2x1dGVQYXRoKSlcbiAgICAgICAgJGJ0
+bkhhc2guSXNFbmFibGVkID0gJHRydWVcbiAgICB9XG59XG5cblxuXG4ifV19
 #>
