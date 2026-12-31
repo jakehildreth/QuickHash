@@ -107,7 +107,7 @@
               "x": 24,
               "y": 96,
               "w": 656,
-              "h": 140,
+              "h": 100,
               "props": {
                 "Items": "",
                 "SelectedIndex": -1,
@@ -162,7 +162,7 @@
               "type": "CheckBox",
               "name": "chkMD5",
               "x": 24,
-              "y": 280,
+              "y": 240,
               "w": 80,
               "h": 32,
               "props": {
@@ -190,7 +190,7 @@
               "type": "TextBlock",
               "name": "algoLabel",
               "x": 24,
-              "y": 248,
+              "y": 208,
               "w": 160,
               "h": 24,
               "props": {
@@ -219,7 +219,7 @@
               "type": "CheckBox",
               "name": "chkSHA256",
               "x": 216,
-              "y": 280,
+              "y": 240,
               "w": 96,
               "h": 32,
               "props": {
@@ -247,7 +247,7 @@
               "type": "CheckBox",
               "name": "chkSHA384",
               "x": 328,
-              "y": 280,
+              "y": 240,
               "w": 96,
               "h": 32,
               "props": {
@@ -275,7 +275,7 @@
               "type": "CheckBox",
               "name": "chkSHA512",
               "x": 440,
-              "y": 280,
+              "y": 240,
               "w": 96,
               "h": 32,
               "props": {
@@ -303,7 +303,7 @@
               "type": "CheckBox",
               "name": "chkSHA1",
               "x": 120,
-              "y": 280,
+              "y": 240,
               "w": 80,
               "h": 32,
               "props": {
@@ -331,7 +331,7 @@
               "type": "Button",
               "name": "btnHash",
               "x": 300,
-              "y": 328,
+              "y": 288,
               "w": 100,
               "h": 32,
               "props": {
@@ -363,7 +363,7 @@
               "type": "TextBox",
               "name": "txtResults",
               "x": 24,
-              "y": 376,
+              "y": 336,
               "w": 652,
               "h": 160,
               "props": {
@@ -397,7 +397,7 @@
               "type": "Button",
               "name": "btnCopyJson",
               "x": 24,
-              "y": 552,
+              "y": 512,
               "w": 104,
               "h": 32,
               "props": {
@@ -429,7 +429,7 @@
               "type": "Button",
               "name": "btnCopyCsv",
               "x": 136,
-              "y": 552,
+              "y": 512,
               "w": 104,
               "h": 32,
               "props": {
@@ -461,7 +461,7 @@
               "type": "TextBlock",
               "name": "statusBar",
               "x": 24,
-              "y": 592,
+              "y": 548,
               "w": 200,
               "h": 24,
               "props": {

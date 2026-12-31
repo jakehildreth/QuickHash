@@ -125,13 +125,13 @@ $formMainXaml = @'
         <TextBlock x:Name="label1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="245,8,0,0" Width="210" Height="40" Text="QuickHash GUI" TextAlignment="Center" FontSize="28" FontWeight="Bold" />
         <Button x:Name="button1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,56,0,0" Width="104" Height="32" Content="Select Files" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
         <Button x:Name="button2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="136,56,0,0" Width="112" Height="32" Content="Select Folder" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
-        <ListBox x:Name="listbox1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,96,0,0" Width="656" Height="140" />
-        <TextBlock x:Name="algoLabel" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,248,0,0" Width="160" Height="24" Text="Algorithms:" FontWeight="Bold" />
-        <CheckBox x:Name="chkMD5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,280,0,0" Width="80" Height="32" Content="MD5" />
-        <CheckBox x:Name="chkSHA1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="120,280,0,0" Width="80" Height="32" Content="SHA1" />
-        <CheckBox x:Name="chkSHA256" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="216,280,0,0" Width="96" Height="32" Content="SHA256" IsChecked="True" />
-        <CheckBox x:Name="chkSHA384" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="328,280,0,0" Width="96" Height="32" Content="SHA384" />
-        <CheckBox x:Name="chkSHA512" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="440,280,0,0" Width="96" Height="32" Content="SHA512" />
+        <ListBox x:Name="listbox1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,96,0,0" Width="656" Height="100" />
+        <TextBlock x:Name="algoLabel" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,208,0,0" Width="160" Height="24" Text="Algorithms:" FontWeight="Bold" />
+        <CheckBox x:Name="chkMD5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,240,0,0" Width="80" Height="32" Content="MD5" />
+        <CheckBox x:Name="chkSHA1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="120,240,0,0" Width="80" Height="32" Content="SHA1" />
+        <CheckBox x:Name="chkSHA256" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="216,240,0,0" Width="96" Height="32" Content="SHA256" IsChecked="True" />
+        <CheckBox x:Name="chkSHA384" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="328,240,0,0" Width="96" Height="32" Content="SHA384" />
+        <CheckBox x:Name="chkSHA512" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="440,240,0,0" Width="96" Height="32" Content="SHA512" />
     </Grid>
 </Window>
 '@
@@ -186,6 +186,7 @@ $formMain.Show()
 $formMain.WaitForClosed()
 
 <# GUICREATOR-PROJECT
+
 eyJ2ZXJzaW9uIjoyLCJsYXlvdXQiOjIsIm5leHRJZCI6MjgsIm5leHRGb3JtIjozLCJhY3RpdmUiOjAsImZvcm1zIjpbeyJ1aWQi
 OiJmMSIsImZvcm0iOnsiaWQiOiJmb3JtIiwidHlwZSI6IldpbmRvdyIsIm5hbWUiOiJmb3JtTWFpbiIsIngiOjAsInkiOjAsInBy
 b3BzIjp7IlRpdGxlIjoiUXVpY2tIYXNoIEdVSSIsIldpZHRoIjo3MDAsIkhlaWdodCI6NjAwLCJNaW5XaWR0aCI6IiIsIk1pbkhl
@@ -211,36 +212,36 @@ dCI6IkNlbnRlciIsIklzRGVmYXVsdCI6ZmFsc2UsIklzQ2FuY2VsIjpmYWxzZSwiQmFja2dyb3VuZCI6
 OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
 IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
 Q3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6eyJDbGljayI6ImJ1dHRvbjJfQ2xpY2sifX0seyJpZCI6ImM5IiwidHlwZSI6
-Ikxpc3RCb3giLCJuYW1lIjoibGlzdGJveDEiLCJ4IjoyNCwieSI6OTYsInciOjY1NiwiaCI6MTQwLCJwcm9wcyI6eyJJdGVtcyI6
+Ikxpc3RCb3giLCJuYW1lIjoibGlzdGJveDEiLCJ4IjoyNCwieSI6OTYsInciOjY1NiwiaCI6MTAwLCJwcm9wcyI6eyJJdGVtcyI6
 IiIsIlNlbGVjdGVkSW5kZXgiOi0xLCJTZWxlY3Rpb25Nb2RlIjoiU2luZ2xlIiwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQi
 OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
 IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
 Q3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6e319LHsiaWQiOiJjMTgiLCJ0eXBlIjoiVGV4dEJsb2NrIiwibmFtZSI6ImFs
-Z29MYWJlbCIsIngiOjI0LCJ5IjoyNDgsInciOjE2MCwiaCI6MjQsInByb3BzIjp7IlRleHQiOiJBbGdvcml0aG1zOiIsIlRleHRX
+Z29MYWJlbCIsIngiOjI0LCJ5IjoyMDgsInciOjE2MCwiaCI6MjQsInByb3BzIjp7IlRleHQiOiJBbGdvcml0aG1zOiIsIlRleHRX
 cmFwcGluZyI6Ik5vV3JhcCIsIlRleHRBbGlnbm1lbnQiOiJMZWZ0IiwiVGV4dFRyaW1taW5nIjoiTm9uZSIsIkJhY2tncm91bmQi
 OiIiLCJGb3JlZ3JvdW5kIjoiIiwiRm9udEZhbWlseSI6IiIsIkZvbnRTaXplIjoiIiwiRm9udFdlaWdodCI6IkJvbGQiLCJGb250
 U3R5bGUiOiJOb3JtYWwiLCJPcGFjaXR5IjoxLCJDbGFzc2VzIjoiIiwiSXNFbmFibGVkIjp0cnVlLCJJc1Zpc2libGUiOnRydWUs
 IlRvb2xUaXAiOiIiLCJDdXJzb3IiOiIiLCJUYWciOiIifSwiZXZlbnRzIjp7fX0seyJpZCI6ImMxNiIsInR5cGUiOiJDaGVja0Jv
-eCIsIm5hbWUiOiJjaGtNRDUiLCJ4IjoyNCwieSI6MjgwLCJ3Ijo4MCwiaCI6MzIsInByb3BzIjp7IkNvbnRlbnQiOiJNRDUiLCJJ
+eCIsIm5hbWUiOiJjaGtNRDUiLCJ4IjoyNCwieSI6MjQwLCJ3Ijo4MCwiaCI6MzIsInByb3BzIjp7IkNvbnRlbnQiOiJNRDUiLCJJ
 c0NoZWNrZWQiOmZhbHNlLCJJc1RocmVlU3RhdGUiOmZhbHNlLCJCYWNrZ3JvdW5kIjoiIiwiRm9yZWdyb3VuZCI6IiIsIkZvbnRG
 YW1pbHkiOiIiLCJGb250U2l6ZSI6IiIsIkZvbnRXZWlnaHQiOiJOb3JtYWwiLCJGb250U3R5bGUiOiJOb3JtYWwiLCJPcGFjaXR5
 IjoxLCJDbGFzc2VzIjoiIiwiSXNFbmFibGVkIjp0cnVlLCJJc1Zpc2libGUiOnRydWUsIlRvb2xUaXAiOiIiLCJDdXJzb3IiOiIi
 LCJUYWciOiIifSwiZXZlbnRzIjp7fX0seyJpZCI6ImMyMiIsInR5cGUiOiJDaGVja0JveCIsIm5hbWUiOiJjaGtTSEExIiwieCI6
-MTIwLCJ5IjoyODAsInciOjgwLCJoIjozMiwicHJvcHMiOnsiQ29udGVudCI6IlNIQTEiLCJJc0NoZWNrZWQiOmZhbHNlLCJJc1Ro
+MTIwLCJ5IjoyNDAsInciOjgwLCJoIjozMiwicHJvcHMiOnsiQ29udGVudCI6IlNIQTEiLCJJc0NoZWNrZWQiOmZhbHNlLCJJc1Ro
 cmVlU3RhdGUiOmZhbHNlLCJCYWNrZ3JvdW5kIjoiIiwiRm9yZWdyb3VuZCI6IiIsIkZvbnRGYW1pbHkiOiIiLCJGb250U2l6ZSI6
 IiIsIkZvbnRXZWlnaHQiOiJOb3JtYWwiLCJGb250U3R5bGUiOiJOb3JtYWwiLCJPcGFjaXR5IjoxLCJDbGFzc2VzIjoiIiwiSXNF
 bmFibGVkIjp0cnVlLCJJc1Zpc2libGUiOnRydWUsIlRvb2xUaXAiOiIiLCJDdXJzb3IiOiIiLCJUYWciOiIifSwiZXZlbnRzIjp7
-fX0seyJpZCI6ImMxOSIsInR5cGUiOiJDaGVja0JveCIsIm5hbWUiOiJjaGtTSEEyNTYiLCJ4IjoyMTYsInkiOjI4MCwidyI6OTYs
+fX0seyJpZCI6ImMxOSIsInR5cGUiOiJDaGVja0JveCIsIm5hbWUiOiJjaGtTSEEyNTYiLCJ4IjoyMTYsInkiOjI0MCwidyI6OTYs
 ImgiOjMyLCJwcm9wcyI6eyJDb250ZW50IjoiU0hBMjU2IiwiSXNDaGVja2VkIjp0cnVlLCJJc1RocmVlU3RhdGUiOmZhbHNlLCJC
 YWNrZ3JvdW5kIjoiIiwiRm9yZWdyb3VuZCI6IiIsIkZvbnRGYW1pbHkiOiIiLCJGb250U2l6ZSI6IiIsIkZvbnRXZWlnaHQiOiJO
 b3JtYWwiLCJGb250U3R5bGUiOiJOb3JtYWwiLCJPcGFjaXR5IjoxLCJDbGFzc2VzIjoiIiwiSXNFbmFibGVkIjp0cnVlLCJJc1Zp
 c2libGUiOnRydWUsIlRvb2xUaXAiOiIiLCJDdXJzb3IiOiIiLCJUYWciOiIifSwiZXZlbnRzIjp7fX0seyJpZCI6ImMyMCIsInR5
-cGUiOiJDaGVja0JveCIsIm5hbWUiOiJjaGtTSEEzODQiLCJ4IjozMjgsInkiOjI4MCwidyI6OTYsImgiOjMyLCJwcm9wcyI6eyJD
+cGUiOiJDaGVja0JveCIsIm5hbWUiOiJjaGtTSEEzODQiLCJ4IjozMjgsInkiOjI0MCwidyI6OTYsImgiOjMyLCJwcm9wcyI6eyJD
 b250ZW50IjoiU0hBMzg0IiwiSXNDaGVja2VkIjpmYWxzZSwiSXNUaHJlZVN0YXRlIjpmYWxzZSwiQmFja2dyb3VuZCI6IiIsIkZv
 cmVncm91bmQiOiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxl
 IjoiTm9ybWFsIiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29s
 VGlwIjoiIiwiQ3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6e319LHsiaWQiOiJjMjEiLCJ0eXBlIjoiQ2hlY2tCb3giLCJu
-YW1lIjoiY2hrU0hBNTEyIiwieCI6NDQwLCJ5IjoyODAsInciOjk2LCJoIjozMiwicHJvcHMiOnsiQ29udGVudCI6IlNIQTUxMiIs
+YW1lIjoiY2hrU0hBNTEyIiwieCI6NDQwLCJ5IjoyNDAsInciOjk2LCJoIjozMiwicHJvcHMiOnsiQ29udGVudCI6IlNIQTUxMiIs
 IklzQ2hlY2tlZCI6ZmFsc2UsIklzVGhyZWVTdGF0ZSI6ZmFsc2UsIkJhY2tncm91bmQiOiIiLCJGb3JlZ3JvdW5kIjoiIiwiRm9u
 dEZhbWlseSI6IiIsIkZvbnRTaXplIjoiIiwiRm9udFdlaWdodCI6Ik5vcm1hbCIsIkZvbnRTdHlsZSI6Ik5vcm1hbCIsIk9wYWNp
 dHkiOjEsIkNsYXNzZXMiOiIiLCJJc0VuYWJsZWQiOnRydWUsIklzVmlzaWJsZSI6dHJ1ZSwiVG9vbFRpcCI6IiIsIkN1cnNvciI6

@@ -125,7 +125,7 @@ $formMainXaml = @'
         <TextBlock x:Name="label1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="245,8,0,0" Width="210" Height="40" Text="QuickHash GUI" TextAlignment="Center" FontSize="28" FontWeight="Bold" />
         <Button x:Name="button1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,56,0,0" Width="104" Height="32" Content="Select Files" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
         <Button x:Name="button2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="136,56,0,0" Width="112" Height="32" Content="Select Folder" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
-        <ListBox x:Name="listbox1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,96,0,0" Width="656" Height="140" />
+        <ListBox x:Name="listbox1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,96,0,0" Width="656" Height="100" />
     </Grid>
 </Window>
 '@
@@ -174,6 +174,7 @@ $formMain.Show()
 $formMain.WaitForClosed()
 
 <# GUICREATOR-PROJECT
+
 eyJ2ZXJzaW9uIjoyLCJsYXlvdXQiOjIsIm5leHRJZCI6MjgsIm5leHRGb3JtIjozLCJhY3RpdmUiOjAsImZvcm1zIjpbeyJ1aWQi
 OiJmMSIsImZvcm0iOnsiaWQiOiJmb3JtIiwidHlwZSI6IldpbmRvdyIsIm5hbWUiOiJmb3JtTWFpbiIsIngiOjAsInkiOjAsInBy
 b3BzIjp7IlRpdGxlIjoiUXVpY2tIYXNoIEdVSSIsIldpZHRoIjo3MDAsIkhlaWdodCI6NjAwLCJNaW5XaWR0aCI6IiIsIk1pbkhl
@@ -199,7 +200,7 @@ dCI6IkNlbnRlciIsIklzRGVmYXVsdCI6ZmFsc2UsIklzQ2FuY2VsIjpmYWxzZSwiQmFja2dyb3VuZCI6
 OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
 IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
 Q3Vyc29yIjoiIiwiVGFnIjoiIn0sImV2ZW50cyI6eyJDbGljayI6ImJ1dHRvbjJfQ2xpY2sifX0seyJpZCI6ImM5IiwidHlwZSI6
-Ikxpc3RCb3giLCJuYW1lIjoibGlzdGJveDEiLCJ4IjoyNCwieSI6OTYsInciOjY1NiwiaCI6MTQwLCJwcm9wcyI6eyJJdGVtcyI6
+Ikxpc3RCb3giLCJuYW1lIjoibGlzdGJveDEiLCJ4IjoyNCwieSI6OTYsInciOjY1NiwiaCI6MTAwLCJwcm9wcyI6eyJJdGVtcyI6
 IiIsIlNlbGVjdGVkSW5kZXgiOi0xLCJTZWxlY3Rpb25Nb2RlIjoiU2luZ2xlIiwiQmFja2dyb3VuZCI6IiIsIkZvcmVncm91bmQi
 OiIiLCJGb250RmFtaWx5IjoiIiwiRm9udFNpemUiOiIiLCJGb250V2VpZ2h0IjoiTm9ybWFsIiwiRm9udFN0eWxlIjoiTm9ybWFs
 IiwiT3BhY2l0eSI6MSwiQ2xhc3NlcyI6IiIsIklzRW5hYmxlZCI6dHJ1ZSwiSXNWaXNpYmxlIjp0cnVlLCJUb29sVGlwIjoiIiwi
