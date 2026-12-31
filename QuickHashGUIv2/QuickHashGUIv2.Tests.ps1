@@ -29,3 +29,22 @@ Describe 'QuickHashGUIv2 tutorial scripts' {
         $project.forms[0].form.name | Should -Be 'formMain'
     }
 }
+
+Describe 'QuickHashGUIv2 status bar sizing' {
+    BeforeDiscovery {
+        $sizingFiles = @(
+            @{ Name = 'QuickHashGUIv2.ps1'; FullName = Join-Path $PSScriptRoot 'QuickHashGUIv2.ps1' }
+            @{ Name = '09-add-status-bar.ps1'; FullName = Join-Path $PSScriptRoot '09-add-status-bar.ps1' }
+        )
+    }
+
+    It '<Name> reserves space for the window title bar and status bar' -ForEach $sizingFiles {
+        $content = Get-Content -Path $FullName -Raw
+        $windowHeight = [int][regex]::Match($content, '(?s)<Window.*?Height="(\d+)"').Groups[1].Value
+        $statusBar = [regex]::Match($content, '<TextBlock x:Name="statusBar".*?Margin="\d+,(\d+),\d+,\d+".*?Height="(\d+)"')
+        $statusBar.Success | Should -BeTrue
+        $statusBarBottom = [int]$statusBar.Groups[1].Value + [int]$statusBar.Groups[2].Value
+        $titleBarAllowance = 28
+        $statusBarBottom | Should -BeLessOrEqual ($windowHeight - $titleBarAllowance)
+    }
+}
